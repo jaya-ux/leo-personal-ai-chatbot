@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f6f6f9;
+    color: #18181b;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #0d0e12;
+    color: #f4f4f6;
+  }
+}
+
+/* Subtle floating animation for the glowing orb */
+@keyframes leo-orb-float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+@keyframes leo-orb-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+.leo-orb-float {
+  animation: leo-orb-float 4.8s ease-in-out infinite;
+}
+
+.leo-orb-pulse {
+  animation: leo-orb-pulse 4.8s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+.leo-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.leo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.leo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.3);
+  border-radius: 9999px;
+}
+
+.leo-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.45);
+}
+
+/* Safe Markdown formatting inside assistant bubbles */
+.leo-markdown {
+  font-size: 0.925rem;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.leo-markdown > *:first-child {
+  margin-top: 0;
+}
+
+.leo-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.leo-markdown p {
+  margin: 0.6em 0;
+}
+
+.leo-markdown h1,
+.leo-markdown h2,
+.leo-markdown h3,
+.leo-markdown h4 {
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1em 0 0.45em;
+}
+
+.leo-markdown h1 {
+  font-size: 1.25rem;
+}
+
+.leo-markdown h2 {
+  font-size: 1.125rem;
+}
+
+.leo-markdown h3 {
+  font-size: 1rem;
+}
+
+.leo-markdown ul,
+.leo-markdown ol {
+  margin: 0.5em 0;
+  padding-left: 1.35rem;
+}
+
+.leo-markdown ul {
+  list-style-type: disc;
+}
+
+.leo-markdown ol {
+  list-style-type: decimal;
+}
+
+.leo-markdown li {
+  margin: 0.25em 0;
+}
+
+.leo-markdown blockquote {
+  margin: 0.7em 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid #818cf8;
+  color: #52525b;
+}
+
+html.dark .leo-markdown blockquote {
+  color: #a1a1aa;
+}
+
+.leo-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75em 0;
+  font-size: 0.875rem;
+}
+
+.leo-markdown th,
+.leo-markdown td {
+  border: 1px solid #e4e4e7;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+html.dark .leo-markdown th,
+html.dark .leo-markdown td {
+  border-color: #27272a;
+}
+
+.leo-markdown th {
+  background-color: #f4f4f5;
+  font-weight: 600;
+}
+
+html.dark .leo-markdown th {
+  background-color: #18181b;
+}
+
+.leo-markdown a {
+  color: #5b6af5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
